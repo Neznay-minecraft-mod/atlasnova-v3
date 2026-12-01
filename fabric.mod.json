@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "jmlite",
+  "version": "${version}",
+  "name": "Atlas Nova",
+  "description": "Миникарта и большая карта в стиле JourneyMap: метки, рисование, 3D, призрак, путь стрелками. Работает на любых серверах (только клиент).",
+  "authors": ["Dima"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/jmlite/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["jm.Jm"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": ">=26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
