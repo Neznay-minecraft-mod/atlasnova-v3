@@ -354,7 +354,8 @@ public final class Fx {
         float sd = 0;
         if (hw != MIN && he != MIN && hn != MIN && hs != MIN) sd = Math.max(-4f, Math.min(4f, ((he - hw) + (hs - hn)) * 0.9f));
         float noise = (((x * 73856093) ^ (z * 19349663)) >>> 9 & 15) / 15f - 0.5f;
-        if (((x & 15) == 0) || ((z & 15) == 0)) sd -= 0.5f;
+        if (((x & 15) == 0) || ((z & 15) == 0)) sd -= 0.8f;
+        if ((c >>> 24) != 0xFE && hw != MIN && hn != MIN && ((hh >> 2) != (hw >> 2) || (hh >> 2) != (hn >> 2))) sd -= 0.9f;
         boolean edge = false;
         if (type != 0) {
             boolean w0 = (c >>> 24) == 0xFE;
