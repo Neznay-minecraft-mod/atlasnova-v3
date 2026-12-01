@@ -265,7 +265,7 @@ public final class Data {
         if (kind == 1) t = BiomeColors.getAverageGrassColor(lv, pos);
         else if (kind == 2) t = BiomeColors.getAverageFoliageColor(lv, pos);
         else t = kind == 3 ? 0x80A755 : 0x619961;
-        float gain = kind == 1 ? 1.5f : 1.35f;
+        float gain = kind == 1 ? 1.2f : 1.05f;
         int rr = Math.min(255, (int) (((c >> 16) & 255) * ((t >> 16) & 255) / 255f * gain));
         int gg = Math.min(255, (int) (((c >> 8) & 255) * ((t >> 8) & 255) / 255f * gain));
         int bb = Math.min(255, (int) ((c & 255) * (t & 255) / 255f * gain));
@@ -417,9 +417,9 @@ public final class Data {
                 int col;
                 if (!st.getFluidState().isEmpty()) {
                     int dd = 0;
-                    while (dd < 12 && !lv.getBlockState(mp.set(x, y - dd - 1, z)).getFluidState().isEmpty()) dd++;
+                    while (dd < 20 && !lv.getBlockState(mp.set(x, y - dd - 1, z)).getFluidState().isEmpty()) dd++;
                     if (st.getFluidState().is(FluidTags.WATER)) {
-                        col = 0xFE000000 | Fx.mul(BiomeColors.getAverageWaterColor(lv, mp.set(x, y, z)) & 0xFFFFFF, 1f - Math.min(dd, 12) * 0.04f);
+                        col = 0xFE000000 | Fx.mul(BiomeColors.getAverageWaterColor(lv, mp.set(x, y, z)) & 0xFFFFFF, 1f - Math.min(dd, 20) * 0.036f);
                     } else {
                         col = 0xFE000000 | 0xD8561B;
                     }
