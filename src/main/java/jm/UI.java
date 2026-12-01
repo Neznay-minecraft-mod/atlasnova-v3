@@ -156,7 +156,7 @@ public final class UI {
             for (Jm.MobPt o : Jm.mobs) {
                 int mx = (int) Math.round(x + pw / 2.0 + (o.x - cxp) * k), my = (int) Math.round(y + ph / 2.0 + (o.z - czp) * k);
                 if (!inShape(mx - x, my - y, pw, ph, Cfg.shape)) continue;
-                Fx.drawHead(g, o.type, mx, my, o.hostile, 12);
+                Fx.drawHead(g, o.type, mx, my, o.hostile, 10);
             }
         }
         if (Cfg.markers) {
@@ -364,10 +364,10 @@ public final class UI {
         // ---------- раскладка ----------
         void layout() {
             cols = Math.max(1, (int) Math.ceil(NBTN * 28.0 / Math.max(60, height - 8)));
-            mapX = 6 + cols * 28;
-            mapY = 4;
-            mapW = Math.max(60, width - mapX - 4);
-            mapH = Math.max(60, height - 8 - 12);
+            mapX = 0;
+            mapY = 0;
+            mapW = Math.max(60, width);
+            mapH = Math.max(60, height);
             cp = CELLS[Cfg.quality];
             gw = (mapW / cp) & ~1;
             gh = (mapH / cp) & ~1;
@@ -653,7 +653,7 @@ public final class UI {
                 for (Jm.MobPt o : Jm.mobs) {
                     int[] q = P(o.x, mc.player.getY(), o.z);
                     if (!inMap(q[0], q[1])) continue;
-                    Fx.drawHead(g, o.type, q[0], q[1], o.hostile, 16);
+                    Fx.drawHead(g, o.type, q[0], q[1], o.hostile, 14);
                 }
             }
             if (Cfg.markers) {
@@ -696,7 +696,7 @@ public final class UI {
                 int x = bxOf(i), y = byOf(i);
                 boolean hov = mx >= x && mx < x + 26 && my >= y && my < y + 26;
                 boolean act = btnActive(i);
-                g.fill(x, y, x + 26, y + 26, act ? 0xFF2F6FB5 : hov ? 0xFF4A4A4A : 0xFF262626);
+                g.fill(x, y, x + 26, y + 26, act ? 0xE02F6FB5 : hov ? 0xE04A4A4A : 0xB0202020);
                 Fx.frame(g, x, y, 26, 26, act ? 0xFFFFFFFF : 0xFF000000);
                 Fx.BTN[i].draw(g, x + 3, y + 3, 2, i == 2 ? 0xFFFF5050 : (act ? 0xFFFFFFFF : 0xFFE0E0E0));
             }
@@ -713,11 +713,11 @@ public final class UI {
 
         // ---------- палитра карандаша ----------
         int penX() {
-            return mapX + 6;
+            return 10 + cols * 28;
         }
 
         int penY() {
-            return mapY + 6;
+            return 6;
         }
 
         void drawPenPanel(GuiGraphicsExtractor g, int mx, int my) {
@@ -784,7 +784,8 @@ public final class UI {
                 s = "X " + (int) Math.floor(cx) + "  Z " + (int) Math.floor(cz);
             }
             s += "   масштаб " + (Math.round(ppb * 10) / 10.0) + " px/блок" + "   тайлов: " + Data.cur.size() + "   " + Cfg.TYPES[Cfg.type];
-            Fx.t(g, s, mapX, y, 0xFFBBBBBB);
+            g.fill(0, height - 13, width, height, 0x90000000);
+            Fx.ts(g, s, 10 + cols * 28, y, 0xFFFFFFFF);
         }
 
         // ---------- настройки ----------
